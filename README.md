@@ -1,10 +1,10 @@
-# Universidad [Nombre de la Universidad]  
-## Facultad de [Nombre de la Facultad]  
-### Carrera de [Nombre de la Carrera]  
+# Universidad [Universidad Tecnica de Ambato]  
+## Facultad de [Ingenieria en Sistemas Electronica e Industrial]  
+### Carrera de [Software]  
 
 **Asignatura:** Manejo y Configuración de Software  
-**Nombre del Estudiante:** ___________________________  
-**Fecha:** ___________________  
+**Nombre del Estudiante:** Vladimir González
+**Fecha:** 08/04/2026
 
 ---
 
@@ -39,7 +39,17 @@
 - Realizar en la rama `main` todo lo que corresponde a esta pregunta.
 
 **📝 Respuesta:**
+* **git clone:** Es un comando que descarga una copia exacta y completa de un repositorio remoto a la máquina local del desarrollador.
+* **fork:** Es una funcionalidad de GitHub (no de Git) que crea una copia independiente de un repositorio ajeno en tu propia cuenta de GitHub, permitiendo hacer cambios sin afectar el proyecto original.
+* **git pull:** Es un comando que descarga las últimas actualizaciones del repositorio remoto y las fusiona inmediatamente con la rama local en la que estás trabajando.
 
+**Proceso seguido:**
+1. **Fork:** Fui al repositorio original en GitHub y presioné el botón "Fork" en la esquina superior derecha para llevarlo a mi cuenta.
+2. **Clone:** En mi terminal, ejecuté el comando `git clone https://github.com/VladAlz/EVALUACION_1P.git` para descargarlo a mi computadora.
+3. **Verificación:** Ejecuté `git remote -v` en la terminal. Comprobé que las URLs de fetch y push apuntaban a mi usuario (VladAlz) y no al repositorio original.
+
+![Evidencia P1 - Fork](images/p2_remote.png)
+![Evidencia P1 - Git Remote](images/p1_remote.png)
 <!-- Escribe aquí tu respuesta a la Pregunta 1 -->
 
 ---
@@ -62,6 +72,10 @@
 - Solo el **tercer commit** debe llevar el **tag `"Pregunta 2"`**.
 
 **📝 Respuesta:**
+
+El archivo `.gitignore` sirve para decirle a Git qué archivos o carpetas no debe rastrear ni subir al repositorio (como archivos temporales, contraseñas o registros de errores). Como se ve en la captura, al ejecutar `git status`, Git ignora completamente los archivos `prueba.md` y `prueba.txt` creados dentro de la carpeta `doc/`.
+
+![Evidencia P2 - Git Status](images/p2_status.png)
 
 <!-- Escribe aquí tu explicación y evidencia para la Pregunta 2 -->
 
@@ -93,6 +107,20 @@
 
 **📝 Respuesta:**
 
+**Comandos utilizados:**
+`git flow init -d` (Para inicializar el repositorio con la estructura de Git Flow).
+`git flow feature start ingresar-encabezado` (Para crear y saltar a la rama de la nueva funcionalidad).
+`git add README.md` y `git commit -m "Completar encabezado con datos personales"`.
+`git flow feature finish ingresar-encabezado` (Para cerrar la funcionalidad y fusionarla a develop).
+
+**Proceso seguido:**
+Se inicializó el repositorio con las ramas base `main` y `develop`. Se abrió una rama temporal de "feature" para trabajar aisladamente en la edición del encabezado. Una vez finalizados los cambios, se guardaron con un commit y se finalizó el feature, lo que automáticamente fusionó el código a `develop` y eliminó la rama temporal. *(Nota: El instructivo menciona "finalizar el hotfix", pero al ser una funcionalidad nueva, el flujo correcto es feature).*
+
+**Ventajas de Git Flow:**
+Mantiene el proyecto altamente organizado. Evita que el código inestable llegue a la rama principal (`main`), ya que todo el trabajo en progreso se concentra en `develop` o en ramas efímeras. Es vital para equipos grandes para evitar que el trabajo de uno rompa el del otro.
+
+![Evidencia P3 - Git Flow](images/p3_flow.png)
+
 <!-- Escribe aquí tu respuesta completa a la Pregunta 3 -->
 
 ---
@@ -123,6 +151,16 @@
 
 **📝 Respuesta:**
 
+* **¿Qué es un Pull Request (PR)?** Es una solicitud formal para integrar cambios de una rama secundaria (ej. develop) hacia una rama principal (ej. main) en una plataforma como GitHub.
+* **Importancia de revisar:** Previene la introducción de errores en producción, asegura que el código cumpla con los estándares del proyecto y permite el intercambio de conocimientos en el equipo.
+* **Validaciones comunes:** Se revisa la lógica de programación, ausencia de conflictos de fusión, que no haya archivos basura, y que la nueva funcionalidad cumpla los requisitos solicitados.
+
+**Resumen del procedimiento:**
+Se subió la rama `develop` al repositorio remoto. Se creó el PR en GitHub hacia `main`. Mediante comentarios en la plataforma, se simuló una revisión de código solicitando las respuestas de las preguntas 2 y 3. Una vez subidos esos cambios al mismo PR, se procedió a aprobarlo y hacer el merge.
+
+**Enlace al Pull Request:** [Coloca aquí la URL de tu PR cuando lo crees]
+
+![Evidencia P4 - PR y Comentarios](images/p4_pr.png)
 <!-- Escribe aquí tu respuesta completa a la Pregunta 4 -->
 
 ---
